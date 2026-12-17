@@ -1,0 +1,1 @@
+function e(e){let t=document.getElementById(e);t&&t.dispatchEvent(new Event(`submit`,{bubbles:!0,cancelable:!0}))}export{e as t};

@@ -1,0 +1,1 @@
+import{gt as e,vt as t}from"./630ba094.BsSJSheN.js";import{K_ as n}from"./6ec9a0fa.B6X8PQEv.js";function r({children:r}){let i=n();return e(`div`,{className:t(`H3Xuw`,i&&`ldo89`),children:r})}export{r as t};

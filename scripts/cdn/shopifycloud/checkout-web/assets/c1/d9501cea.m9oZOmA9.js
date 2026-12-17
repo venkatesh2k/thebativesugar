@@ -1,0 +1,1 @@
+import{Bt as e,Rt as t}from"./630ba094.BsSJSheN.js";import{Fk as n,ZA as r}from"./6ec9a0fa.B6X8PQEv.js";function i(i){let{checkout:{violationRouter:a}}=r(),o=n(i);t(()=>e(()=>{let{key:e,routes:t}=o.current,n=a.createHandlerKey(e);return a.registerHandler({key:n,routes:t,handler:e=>o.current.handler(e)}),()=>{a.unregisterHandler(n)}}))}export{i as t};

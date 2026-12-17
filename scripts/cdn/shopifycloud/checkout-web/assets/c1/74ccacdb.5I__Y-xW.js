@@ -1,0 +1,1 @@
+var e=e=>e===``?``:`${e.charAt(0).toLocaleUpperCase()+e.substring(1)}`;export{e as t};

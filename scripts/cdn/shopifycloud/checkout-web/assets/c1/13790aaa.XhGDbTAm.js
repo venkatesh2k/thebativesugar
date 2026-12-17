@@ -1,0 +1,1 @@
+function e(e){let t=e.session.paymentMethodOption.value;return t==null?`SHOP_PAY`:t.name}export{e as t};

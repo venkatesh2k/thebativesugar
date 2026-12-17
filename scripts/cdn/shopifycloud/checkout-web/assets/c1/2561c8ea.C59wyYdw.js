@@ -1,0 +1,1 @@
+import"./app.DAIIAvP8.js";import{gt as e}from"./630ba094.BsSJSheN.js";function t(){return e(`span`,{"aria-hidden":`true`,className:`yh3r740`,children:`·`})}export{t};

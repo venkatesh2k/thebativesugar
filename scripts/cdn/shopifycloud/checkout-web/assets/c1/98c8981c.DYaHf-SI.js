@@ -1,0 +1,1 @@
+function e({isShippingRequired:e,isPickupSelected:t,shippingCountryCode:n,billingCountryCode:r}){return!e||t?r||n:n||r}function t(e,t){let n=t?e.countrySpecific[t]?.phoneMarketingDisclosure:void 0;return n===void 0?e.phoneMarketingDisclosure:n}export{t as n,e as t};

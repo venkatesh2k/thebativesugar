@@ -1,0 +1,1 @@
+function e(e){return Promise.resolve().then(()=>e())}export{e as t};

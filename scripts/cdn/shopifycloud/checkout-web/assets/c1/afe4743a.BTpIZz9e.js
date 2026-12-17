@@ -1,0 +1,1 @@
+function e(e,t){e.postMessageToConsumer(t)}export{e as t};

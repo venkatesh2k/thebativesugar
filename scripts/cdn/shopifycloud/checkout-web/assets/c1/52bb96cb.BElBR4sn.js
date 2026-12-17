@@ -1,0 +1,1 @@
+import{Th as e,if as t}from"./6ec9a0fa.B6X8PQEv.js";function n({checkout:n,shopPay:r}){if(r.user.flow.value!==`unauthenticated_user`)return!1;let[i]=t(n.negotiator.parts.deliveryLines.value,`ONE_TIME_PURCHASE`),a=i!==void 0&&e(i);return!n.proposal.isShippingRequired.value||a}function r(e){return n(e)?`contact-information`:`shipping-address`}export{n,r as t};

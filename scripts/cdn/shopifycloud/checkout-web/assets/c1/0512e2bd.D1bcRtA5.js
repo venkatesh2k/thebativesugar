@@ -1,0 +1,1 @@
+var e=e=>e.__typename===`ShopCashCheckoutCashbackIncentive`,t=t=>e(t)&&t.expectedAmount.amount>0,n=e=>e.__typename===`ShopCashCheckoutFlatAmountCashbackIncentive`,r=e=>n(e)&&e.minimumOrderValueSatisfied;export{r as n,t as r,n as t};

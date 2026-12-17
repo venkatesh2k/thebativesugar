@@ -1,0 +1,1 @@
+import{Tt as e,gt as t}from"./630ba094.BsSJSheN.js";var n=e(function(e,n){let{allow:r,...i}=e;return r&&`${r}`,t(`iframe`,{...i,ref:n,allow:r})});export{n as t};

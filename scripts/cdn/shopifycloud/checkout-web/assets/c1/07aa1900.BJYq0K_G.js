@@ -1,0 +1,1 @@
+var e=/[()\-._ ]+/g;export{e as t};
