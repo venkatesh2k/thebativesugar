@@ -43,6 +43,12 @@ class Page(HTMLParser):
             self.in_schema = False
 
 errors = []
+for endpoint in ("/llm.txt", "/llms.txt", "/llm-full.txt", "/llms-full.txt",
+                 "/.well-known/llm.txt", "/.well-known/llms.txt"):
+    if rules.get(endpoint) != ["/404.html", "404!"]:
+        errors.append(f"{endpoint}: missing forced 404 rule")
+    if (DIST / endpoint.lstrip("/")).exists():
+        errors.append(f"{endpoint}: unexpected published file")
 for route, (target, status) in rules.items():
     if status != "200":
         continue

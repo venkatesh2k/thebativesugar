@@ -16,6 +16,8 @@ Open http://localhost:8000. The preview server supports the same URL rewrites us
 
 Deploy with the included `netlify.toml` or configure a static host to serve `dist/` and implement the rewrites in `dist/_redirects`. Set the production domain to `thenativesugar.com` or update `DOMAIN` in `tools/build.py` before building for another domain. Verify HTTPS, canonical URLs, the sitemap and redirects on the deployed host. Submit the sitemap to Search Console after launch.
 
+The Netlify build returns 404 for `/llm.txt`, `/llms.txt`, their full-text variants and the listed `.well-known` variants. These optional files are not published. Public page titles, descriptions, structured data and content remain visible to visitors and crawlers. Other hosts must configure equivalent 404 rules.
+
 The static build is an enquiry storefront. WhatsApp opens a chat with +91 96051 70712. The enquiry form opens the visitor’s email application with a prefilled message. A server-side email service is needed for direct form delivery, and a commerce integration is needed for live checkout. Confirm product information, contact details and legal policies before launch.
 
 ## Graphify

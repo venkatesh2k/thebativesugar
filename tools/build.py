@@ -229,7 +229,12 @@ def main():
         shutil.copy2(ROOT / "reference file" / name, OUT / "reference file" / name)
     for name in ("compact-spacing.css", "site.css", "site.js", "contact-enquiry.js"):
         shutil.copy2(ROOT / name, OUT / name)
-    redirects = []
+    # These optional AI discovery files are not published. Force a 404 even
+    # if a file with one of these names is accidentally added to the build.
+    redirects = [f"{path} /404.html 404!" for path in (
+        "/llm.txt", "/llms.txt", "/llm-full.txt", "/llms-full.txt",
+        "/.well-known/llm.txt", "/.well-known/llms.txt",
+    )]
     for route, path in sorted(by_route.items()):
         dest = OUT / "rendered" / (path.stem + ".html")
         dest.parent.mkdir(exist_ok=True)

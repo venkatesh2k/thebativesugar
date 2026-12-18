@@ -10,7 +10,7 @@ if not (DIST / "_redirects").exists():
 RULES = {}
 for line in (DIST / "_redirects").read_text().splitlines():
     source, target, status = line.split()
-    RULES[unquote(source)] = (target, int(status))
+    RULES[unquote(source)] = (target, int(status.rstrip("!")))
 
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
@@ -18,6 +18,14 @@ class Handler(SimpleHTTPRequestHandler):
         rule = RULES.get(unquote(url.path).rstrip("/") or "/")
         if rule:
             target, status = rule
+            if status == 404:
+                body = (DIST / target.lstrip("/")).read_bytes()
+                self.send_response(404)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             if status == 301:
                 self.send_response(301)
                 self.send_header("Location", target)
