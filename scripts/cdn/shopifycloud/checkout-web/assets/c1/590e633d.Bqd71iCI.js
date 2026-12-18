@@ -1,0 +1,1 @@
+var e={success:`1`,decline:`2`};export{e as t};

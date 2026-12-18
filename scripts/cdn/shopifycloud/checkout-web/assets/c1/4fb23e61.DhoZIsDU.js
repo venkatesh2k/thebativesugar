@@ -1,0 +1,1 @@
+function e({wallets:e,payPalPaymentLine:t,isHydrated:n}){if(!n)return!1;let r=e.escalatedWallet.value,i=e.persisted.payPal.value?.billingAddressMissingToken;return(r===`PAYPAL_EXPRESS`||r===`VENMO`)&&i!=null&&t?.method.walletContent?.token===i}export{e as t};

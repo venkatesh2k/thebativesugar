@@ -1,0 +1,1 @@
+import{cn as e,en as t}from"./630ba094.BsSJSheN.js";var n=e(!1);n.displayName=`CompactContext`;function r(){return t(n)}export{r as n,n as t};

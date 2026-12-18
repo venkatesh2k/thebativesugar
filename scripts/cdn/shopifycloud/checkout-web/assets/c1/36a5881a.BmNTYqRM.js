@@ -1,0 +1,1 @@
+function e(e){return{molecule:`delivery`,covered:e.deliveryCoveredByHost.value}}export{e as t};

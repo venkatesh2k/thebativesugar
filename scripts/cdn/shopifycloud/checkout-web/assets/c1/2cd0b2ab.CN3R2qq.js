@@ -1,0 +1,1 @@
+import{t as e}from"./afe07316.B06MvERC.js";function t(t,n){let[r,i]=t;if(r?.paymentMethod!==`SHOP_PAY_BALANCE`||i?.paymentMethod!==`CREDIT_CARD`)return;let a=e(r.balance,n);return a&&a.remainder.amount>0?{balance:r,card:i,split:a}:void 0}function n(t,n){let[r,i]=t;return!i||!n||r?.paymentMethod!==`SHOP_PAY_BALANCE`||e(r.balance,n)?.remainder.amount?t:[r]}export{t as n,n as t};

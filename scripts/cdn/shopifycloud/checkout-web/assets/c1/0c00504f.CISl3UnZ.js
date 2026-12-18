@@ -1,0 +1,1 @@
+function e(e,t){return e.greenPath.find(e=>e.route===t)!==void 0}function t(e){let t=e.currentPage.value?.id,n=e.steps.value.filter(({applicable:e})=>e),r=n.findIndex(({active:e})=>e);return r!==-1&&n[r]?.stepRef.pageId===t&&n.slice(r+1).every(({stepRef:e})=>e.pageId===`review`&&e.pageId!==t)}export{t as n,e as t};

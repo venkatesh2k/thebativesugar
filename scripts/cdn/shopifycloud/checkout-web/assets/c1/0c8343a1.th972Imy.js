@@ -1,0 +1,1 @@
+function e(e){return e?.label.trim()||void 0}function t(t,n,r){let i=t.currentStep.value;return e(i)===n.trim()&&i?.features.includes(r)===!0}export{t as n,e as t};

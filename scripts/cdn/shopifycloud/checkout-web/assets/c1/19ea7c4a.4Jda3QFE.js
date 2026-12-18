@@ -1,0 +1,1 @@
+import{Gs as e}from"./6ec9a0fa.B6X8PQEv.js";import{t}from"./f6078935.B8_qEyr6.js";import{t as n}from"./40cde38a.C1Zu9EVR.js";import{gt as r}from"./630ba094.BsSJSheN.js";function i(){let i=e();return n(),r(t,{ineligibilityReason:i})}export{i as t};

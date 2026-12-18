@@ -1,0 +1,1 @@
+function e(e,t,n){let r=t.flatMap(({method:t})=>(t.type===`direct`||t.type===`customOnsite`)&&t.paymentMethodIdentifier===e?[t]:[]);if(r.length>0)return r.find(e=>e.paymentAttributes)?.paymentAttributes;if(n?.paymentMethodIdentifier===e)return n.extensionPaymentAttributes.value?.paymentAttributes}export{e as t};

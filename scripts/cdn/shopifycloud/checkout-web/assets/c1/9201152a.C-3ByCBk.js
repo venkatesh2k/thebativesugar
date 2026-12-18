@@ -1,0 +1,1 @@
+import{dj as e}from"./6ec9a0fa.B6X8PQEv.js";function t(t,n){return t?.find(t=>e(t.address,n,[`phone`,`zoneCode`]))}export{t};

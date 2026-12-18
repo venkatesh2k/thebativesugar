@@ -1,0 +1,1 @@
+function e(e){switch(e){case`2023-04`:case`2023-07`:case`2023-10`:return!1;case`unstable`:return!0;default:return!0}}function t(e){return e===`SUBSCRIPTION`?`subscription`:`oneTimePurchase`}export{e as n,t};

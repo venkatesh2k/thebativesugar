@@ -1,0 +1,1 @@
+function e(e){return t(e).replace(/\W+/g,` `).split(/ |\B(?=[A-Z])/).map(e=>e.toLowerCase()).join(`_`)}function t(e){return e.replace(/([a-z])([A-Z]+)/g,(e,t,n)=>`${t} ${n}`).replace(/([A-Z])([A-Z]+)([^a-zA-Z0-9]*)$/,(e,t,n,r)=>t+n.toLowerCase()+r).replace(/([A-Z]+)([A-Z][a-z])/g,(e,t,n)=>`${t.toLowerCase()} ${n}`)}export{e as t};

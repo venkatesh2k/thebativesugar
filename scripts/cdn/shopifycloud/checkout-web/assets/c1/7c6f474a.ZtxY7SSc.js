@@ -1,0 +1,1 @@
+var e=function(e){return e.Generic=`generic`,e.SignInFailed=`sign_in_failed`,e.ContinueWithShopPay=`continue_with_shop_pay`,e}({});export{e as t};
