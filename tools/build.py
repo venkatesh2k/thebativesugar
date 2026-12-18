@@ -3,6 +3,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, unquote, quote
 import html
 import json
+import posixpath
 import re
 import shutil
 import xml.etree.ElementTree as ET
@@ -101,6 +102,50 @@ def rewrite_markup(text, source):
         return ATTR.sub(attr_replace, tag.group())
     return re.sub(r'<[a-zA-Z][^>]*>', tag_replace, text)
 
+def page_file(route):
+    """Physical directory indexes also work on hosts without rewrites."""
+    return (route.strip("/") + "/" if route != "/" else "") + "index.html"
+
+def public_path(route):
+    return "/" if route == "/" else route.rstrip("/") + "/"
+
+def portable_page(text, route):
+    """Make links and assets relative to the generated page's directory."""
+    directory = posixpath.dirname(page_file(route)) or "."
+
+    def relative_url(value, is_link=False):
+        value = html.unescape(value)
+        parsed = urlsplit(value)
+        if parsed.scheme or parsed.netloc or not parsed.path.startswith("/") or parsed.path.startswith("//"):
+            return value
+        path = unquote(parsed.path)
+        if is_link and path.rstrip("/") in by_route:
+            path = "/" + page_file(path.rstrip("/"))
+        elif is_link and path == "/":
+            path = "/index.html"
+        relative = posixpath.relpath(path.lstrip("/") or ".", directory)
+        return urlunsplit(("", "", quote(relative, safe="/-._~%"), parsed.query, parsed.fragment))
+
+    def tag_replace(tag):
+        def attr_replace(match):
+            name, value = match.group("name"), match.group("value")
+            if name.lower() == "srcset":
+                value = ", ".join(
+                    relative_url(part.strip().split()[0]) + (" " + " ".join(part.strip().split()[1:]) if len(part.strip().split()) > 1 else "")
+                    for part in value.split(",") if part.strip()
+                )
+            else:
+                value = relative_url(value, name.lower() == "href")
+            return name + '="' + html.escape(value, quote=True) + '"'
+        return ATTR.sub(attr_replace, tag.group())
+
+    # Inline styles were already normalized to site-root URLs by rewrite_css.
+    text = re.sub(r'(<style\b[^>]*>)(.*?)(</style>)',
+                  lambda m: m.group(1) + re.sub(r'url\("([^"]+)"\)',
+                      lambda u: 'url("' + relative_url(u.group(1)) + '")', m.group(2)) + m.group(3),
+                  text, flags=re.I | re.S)
+    return re.sub(r'<[a-zA-Z][^>]*>', tag_replace, text)
+
 def rewrite_css(text, source):
     def css_url(match):
         value = match.group(2)
@@ -128,7 +173,7 @@ FOOTER = '''<footer class="site-footer"><div><strong>The Native Sugar</strong><p
 def schema_for(path, route, title, description, content):
     org = {"@type": "Organization", "@id": DOMAIN + "/#organization", "name": "The Native Sugar", "url": DOMAIN + "/", "logo": DOMAIN + LOGO,
            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "telephone": "+919605170712", "email": "thenativesugar@gmail.com", "areaServed": "IN"}}
-    url = DOMAIN + quote(route, safe="/-._~%")
+    url = DOMAIN + quote(public_path(route), safe="/-._~%")
     page_type = "ContactPage" if route == "/pages/contact" else "CollectionPage" if route.startswith("/collections/") or route == "/blogs/news" else "AboutPage" if route.startswith("/pages/about-us") else "WebPage"
     graph = [org, {"@type": page_type, "@id": url + "#webpage", "url": url, "name": title, "description": description, "isPartOf": {"@id": DOMAIN + "/#website"}}]
     if route == "/":
@@ -138,7 +183,7 @@ def schema_for(path, route, title, description, content):
         if match:
             product = json.loads(match.group(1))
             if product.get("@type") == "Product":
-                product["url"] = DOMAIN + route
+                product["url"] = url
                 graph.append(product)
     if route.startswith("/blogs/news/"):
         graph.append({"@type": "BlogPosting", "headline": title, "description": description,
@@ -203,7 +248,7 @@ def build_page(path, content, route):
     structured = json.dumps(schema_for(path, route, title, description, content), ensure_ascii=False).replace("<", "\\u003c")
     robots = '<meta name="robots" content="noindex,follow">' if route == "/cart" else '<meta name="robots" content="index,follow,max-image-preview:large">'
     esc = html.escape
-    canonical = DOMAIN + quote(route, safe="/-._~%")
+    canonical = DOMAIN + quote(public_path(route), safe="/-._~%")
     return f'''<!doctype html>
 <html lang="en" class="js brand-native-sugar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">{robots}
@@ -236,13 +281,14 @@ def main():
         "/.well-known/llm.txt", "/.well-known/llms.txt",
     )]
     for route, path in sorted(by_route.items()):
-        dest = OUT / "rendered" / (path.stem + ".html")
-        dest.parent.mkdir(exist_ok=True)
-        dest.write_text(build_page(path, contents[path], route), encoding="utf-8")
-        redirects.append(f"{quote(route, safe='/-._~%')} /rendered/{path.stem}.html 200")
+        output_file = page_file(route)
+        dest = OUT / output_file
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(portable_page(build_page(path, contents[path], route), route), encoding="utf-8")
     for path in SOURCES:
-        if path.name in ALIASES:
-            redirects.append(f"/pages/{path.stem}.html {ALIASES[path.name]} 301")
+        if path.parent == ROOT / "pages":
+            redirects.append(f"/pages/{path.stem}.html {quote(public_path(routes[path]), safe='/-._~%')} 301")
+    redirects.append("/index.html / 301")
     (OUT / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
     (OUT / "404.html").write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -254,7 +300,7 @@ def main():
     for route in sorted(by_route):
         if route == "/cart":
             continue
-        ET.SubElement(ET.SubElement(root, "url"), "loc").text = DOMAIN + quote(route, safe="/-._~%")
+        ET.SubElement(ET.SubElement(root, "url"), "loc").text = DOMAIN + quote(public_path(route), safe="/-._~%")
     ET.ElementTree(root).write(OUT / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     print(f"Built {len(by_route)} routes in {OUT}")
 

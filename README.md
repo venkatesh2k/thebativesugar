@@ -10,11 +10,11 @@ python3 tools/check.py
 python3 tools/serve.py
 ```
 
-Open http://localhost:8000. The preview server supports the same URL rewrites used by the Netlify configuration. Generated files live in `dist/`.
+Open http://localhost:8000. Generated pages live in `dist/` as directory indexes, including `dist/index.html` for Home. Navigation and assets use relative links so they also work under a hosting subdirectory.
 
 ## Deployment
 
-Deploy with the included `netlify.toml` or configure a static host to serve `dist/` and implement the rewrites in `dist/_redirects`. Set the production domain to `thenativesugar.com` or update `DOMAIN` in `tools/build.py` before building for another domain. Verify HTTPS, canonical URLs, the sitemap and redirects on the deployed host. Submit the sitemap to Search Console after launch.
+Deploy with the included `netlify.toml` or configure a static host to serve `dist/` with directory indexes and the redirects in `dist/_redirects`. Keep Netlify Pretty URLs enabled. Set the production domain to `thenativesugar.com` or update `DOMAIN` in `tools/build.py` before building for another domain. Verify HTTPS, canonical URLs, the sitemap and redirects on the deployed host. Submit the sitemap to Search Console after launch.
 
 The Netlify build returns 404 for `/llm.txt`, `/llms.txt`, their full-text variants and the listed `.well-known` variants. These optional files are not published. Public page titles, descriptions, structured data and content remain visible to visitors and crawlers. Other hosts must configure equivalent 404 rules.
 
