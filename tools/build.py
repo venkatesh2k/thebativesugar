@@ -236,8 +236,6 @@ def build_page(path, content, route):
                       lambda m: m.group().replace('alt="Publication logo"', 'alt="' + label + '"'), main)
     if route == "/cart":
         main = '<main id="main-content" class="site-enquire"><h1>Cart</h1><p>Online checkout is unavailable on this site. Contact us for help placing an order.</p><a href="/pages/contact">Contact us</a></main>'
-    if route.startswith("/products/"):
-        main = main.replace('</main>', '<section class="site-enquire"><h2>Interested in this product?</h2><p>Ask about availability, orders or bulk supply.</p><a href="/pages/contact">Contact us</a> · <a href="https://wa.me/919605170712">Chat on WhatsApp</a></section></main>')
     styles = re.findall(r'<style\b[^>]*>(.*?)</style>', content, re.I | re.S)
     # Only retain styles from the document head and main content.
     head = content.split('</head>', 1)[0]

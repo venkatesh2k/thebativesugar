@@ -1,3 +1,9 @@
 /dist/
 /graphify-out/
 __pycache__/
+.env
+.env.*
+!.env.example
+.netlify/
+
+.vercel/

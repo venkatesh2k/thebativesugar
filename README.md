@@ -14,11 +14,18 @@ Open http://localhost:8000. Generated pages live in `dist/` as directory indexes
 
 ## Deployment
 
-Deploy with the included `netlify.toml` or configure a static host to serve `dist/` with directory indexes and the redirects in `dist/_redirects`. Keep Netlify Pretty URLs enabled. Set the production domain to `thenativesugar.com` or update `DOMAIN` in `tools/build.py` before building for another domain. Verify HTTPS, canonical URLs, the sitemap and redirects on the deployed host. Submit the sitemap to Search Console after launch.
+The included `vercel.json` builds `dist/` with Python and serves the root `api/contact.js` as a Vercel Function. Connect this repository to the existing Vercel project with the framework preset set to Other. The contact form sends enquiries through Resend.
 
-The Netlify build returns 404 for `/llm.txt`, `/llms.txt`, their full-text variants and the listed `.well-known` variants. These optional files are not published. Public page titles, descriptions, structured data and content remain visible to visitors and crawlers. Other hosts must configure equivalent 404 rules.
+### Contact email setup
 
-The static build is an enquiry storefront. WhatsApp opens a chat with +91 96051 70712. The enquiry form opens the visitor’s email application with a prefilled message. A server-side email service is needed for direct form delivery, and a commerce integration is needed for live checkout. Confirm product information, contact details and legal policies before launch.
+1. Create a [Resend](https://resend.com/) account and verify the sending domain `thenativesugar.com` using the DNS records Resend provides.
+2. Create a sending-only API key in Resend.
+3. In the Vercel project, open Settings > Environment Variables. Add `RESEND_API_KEY` as a secret, `CONTACT_FROM_EMAIL` as `The Native Sugar <enquiries@thenativesugar.com>`, and `CONTACT_TO_EMAIL` as `am@thenativesugar.com`. Use a sender on the verified domain. Select Production and optionally Preview for testing.
+4. Redeploy after saving the variables. Submit a test enquiry on the deployed website and verify the recipient receives it. Replies go to the visitor's email.
+
+The example values are in `.env.example`. Never commit the real key. No Netlify credentials are needed. Local static previews cannot run the API; use Vercel's development environment for end-to-end testing. Configure Vercel Firewall rate limiting for `/api/contact` to reduce spam and email abuse. The function also validates fields and uses a honeypot.
+
+The form is not live until the new code is deployed and the email service is configured. Confirm product information, contact details and legal policies before launch.
 
 ## Graphify
 

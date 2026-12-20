@@ -28,3 +28,7 @@
 @media(prefers-reduced-motion:reduce){.press-slider__marquee-track{animation:none!important}.press-slider__marquee{overflow-x:auto!important}}
 .site-whatsapp{display:inline-flex;align-items:center;gap:8px}
 .site-whatsapp svg{flex:none}
+
+.site-stock{margin:1rem 0;padding:1rem 1.25rem;background:#eee3d0;color:#342318;border-left:4px solid #775537;border-radius:4px}
+.site-stock p{margin:.35rem 0 0}
+.site-stock a{text-decoration:underline}
